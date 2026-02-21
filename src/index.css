@@ -1,0 +1,104 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * {
+    @apply border-gray-700 dark:border-gray-700;
+  }
+  
+  body {
+    @apply bg-editor-light-bg dark:bg-editor-bg text-editor-light-text dark:text-editor-text;
+    font-feature-settings: "rlig" 1, "calt" 1;
+    transition: background-color 0.3s ease, color 0.3s ease;
+  }
+}
+
+@layer components {
+  .editor-scrollbar {
+    scrollbar-width: thin;
+    scrollbar-color: #424242 #1e1e1e;
+  }
+  
+  .dark .editor-scrollbar {
+    scrollbar-color: #424242 #1e1e1e;
+  }
+  
+  .editor-scrollbar:not(.dark .editor-scrollbar) {
+    scrollbar-color: #c1c1c1 #f3f3f3;
+  }
+  
+  .editor-scrollbar::-webkit-scrollbar {
+    width: 12px;
+    height: 12px;
+  }
+  
+  .editor-scrollbar::-webkit-scrollbar-track {
+    @apply bg-editor-light-bg dark:bg-editor-bg;
+  }
+  
+  .editor-scrollbar::-webkit-scrollbar-thumb {
+    @apply bg-gray-400 dark:bg-gray-600;
+    border-radius: 6px;
+  }
+  
+  .editor-scrollbar::-webkit-scrollbar-thumb:hover {
+    @apply bg-gray-500 dark:bg-gray-500;
+  }
+  
+  .line-numbers {
+    -webkit-user-select: none;
+    -moz-user-select: none;
+    -ms-user-select: none;
+    user-select: none;
+    pointer-events: none;
+  }
+  
+  .cursor-indicator {
+    position: absolute;
+    width: 2px;
+    background-color: currentColor;
+    animation: blink 1s infinite;
+  }
+  
+  @keyframes blink {
+    0%, 50% { opacity: 1; }
+    51%, 100% { opacity: 0; }
+  }
+  
+  @keyframes slide-in {
+    from {
+      transform: translateX(100%);
+      opacity: 0;
+    }
+    to {
+      transform: translateX(0);
+      opacity: 1;
+    }
+  }
+  
+  .animate-slide-in {
+    animation: slide-in 0.3s ease-out;
+  }
+  
+  .user-cursor {
+    position: absolute;
+    width: 2px;
+    height: 20px;
+    z-index: 10;
+  }
+  
+  .user-cursor::after {
+    content: attr(data-user);
+    position: absolute;
+    top: -25px;
+    left: 0;
+    background: currentColor;
+    color: white;
+    padding: 2px 6px;
+    border-radius: 3px;
+    font-size: 11px;
+    white-space: nowrap;
+    font-family: system-ui, sans-serif;
+  }
+}
